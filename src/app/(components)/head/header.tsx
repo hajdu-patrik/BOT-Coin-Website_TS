@@ -19,7 +19,7 @@ const Header: React.FC = () => {
           {tabcollection.map((item, index) => (
             <Tab anchor={item.anchor} tabname={item.tabname} key={index} />
           ))}
-          <a href="#header">
+          <a href="#home">
             <Button aria-label="BOT Logo">
               <Image
                 src="/images/pfp.png"

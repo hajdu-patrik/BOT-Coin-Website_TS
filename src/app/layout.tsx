@@ -7,6 +7,9 @@ const hindSiliguri = Hind_Siliguri({
   weight: "400",
   subsets: ["latin"],
   display: "swap",
+  // Only a few elements use it (none above the fold on most pages), so a
+  // <link rel=preload> just triggers "preloaded but not used" warnings.
+  preload: false,
   variable: "--font-hind-siliguri",
 });
 
@@ -82,10 +85,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={hindSiliguri.variable}>
       <head>
-        {/* The intro splash intentionally shows for a few seconds before the
-            real content mounts (see HomeClient) - preload what that content
-            needs so it isn't ALSO stuck behind a fresh network fetch once it
-            finally renders. */}
+        {/* The body font is used on every page, including the intro splash.
+            (bot.gif is not preloaded: it only appears after the 5 s intro and
+            not at all on /memegenerator, so the preload just produced
+            "preloaded but not used" console warnings.) */}
         <link
           rel="preload"
           as="font"
@@ -93,7 +96,6 @@ export default function RootLayout({
           href="/fonts/wp.ttf"
           crossOrigin="anonymous"
         />
-        <link rel="preload" as="image" href="/images/bot.gif" />
         <meta charSet="UTF-8" />
         <meta httpEquiv="Content-Type" content="text/html" />
         <script
