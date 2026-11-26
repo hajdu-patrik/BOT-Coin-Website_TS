@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
+import { Hind_Siliguri } from "next/font/google";
 import "./index.css";
+
+// Self-hosted by next/font (was a render-blocking Google Fonts <link>).
+const hindSiliguri = Hind_Siliguri({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-hind-siliguri",
+});
 
 const SITE_URL = "https://bot-coin.vercel.app";
 const SITE_NAME = "Botcoinada";
@@ -71,14 +80,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={hindSiliguri.variable}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Hind+Siliguri&display=swap"
-          rel="stylesheet"
-        />
         {/* The intro splash intentionally shows for a few seconds before the
             real content mounts (see HomeClient) - preload what that content
             needs so it isn't ALSO stuck behind a fresh network fetch once it

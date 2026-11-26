@@ -36,20 +36,15 @@ const Popup: React.FC = () => {
     },
   ]);
   //Intial length of array (should be 9)
-  const [initialLength, setInitialLength] = React.useState<number>(
-    popups.length
-  );
-  React.useEffect(() => {
-    setInitialLength(popups.length);
-  }, []);
+  const [initialLength] = React.useState<number>(popups.length);
   //Achievement timer
   const [PopUptimer, setPopUpTimer] = React.useState<number | null>(0);
-  //Close Box
+  //Close Box (re-opened by selectRandomImage whenever a new achievement is picked)
   const [closeBox, setCloseBox] = React.useState<boolean>(true);
   React.useEffect(() => {
     if (popups.length > 0) {
-      setTimeout(() => setCloseBox(false), 5 * 1000);
-      setCloseBox(true);
+      const timeoutId = setTimeout(() => setCloseBox(false), 5 * 1000);
+      return () => clearTimeout(timeoutId);
     }
   }, [popups]); //Automatic closing: the website will close the box but doesn't remove it from the DOM.
   const XBox = () => {
@@ -58,24 +53,17 @@ const Popup: React.FC = () => {
   const changeImage = 120;
   const duration = changeImage * initialLength + 1; //Every 60 seconds an achievement will appear.
   React.useEffect(() => {
-    if (PopUptimer === duration) {
-      setPopUpTimer(null);
-    } else {
-      const timerId = setTimeout(() => {
-        setPopUpTimer((prevTimer) => {
-          //console.log("Current timer value:", prevTimer);
-          return prevTimer !== null && prevTimer + 1 > duration
-            ? null
-            : prevTimer !== null
-            ? prevTimer + 1
-            : null;
-        });
-      }, 1000);
-      return () => {
-        clearTimeout(timerId); // Cleanup the timer
-      };
-    }
-  }, [PopUptimer]);
+    if (PopUptimer === null) return; // Timer finished.
+    const timerId = setTimeout(() => {
+      setPopUpTimer((prevTimer) =>
+        // Stop (null) once the timer would reach the end of the run.
+        prevTimer === null || prevTimer + 1 >= duration ? null : prevTimer + 1
+      );
+    }, 1000);
+    return () => {
+      clearTimeout(timerId); // Cleanup the timer
+    };
+  }, [PopUptimer, duration]);
 
   //Selecting an inital image
   const [selectedImage, setSelectedImage] = React.useState<string>(() => {
@@ -87,6 +75,10 @@ const Popup: React.FC = () => {
     let intervalId: NodeJS.Timeout;
     const selectRandomImage = () => {
       if (popups.length > 0) {
+        // Re-open the box for the new achievement, except for the last pick,
+        // which (as before) is not shown because the auto-close timer above
+        // only runs while achievements remain.
+        if (popups.length > 1) setCloseBox(true);
         setPopups((prevPopups) => {
           const randomIndex = Math.floor(Math.random() * prevPopups.length);
           const updatedPopups = [...prevPopups];

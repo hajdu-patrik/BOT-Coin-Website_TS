@@ -2,7 +2,7 @@
 
 @theme {
   --font-wp: Typeface;
-  --font-hs: Hind Siliguri, sans-serif;
+  --font-hs: var(--font-hind-siliguri), sans-serif;
 }
 
 /*

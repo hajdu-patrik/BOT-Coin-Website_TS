@@ -15,34 +15,24 @@ import Main from "./body/main/main";
 export default function HomeClient() {
   //SFX timer
   const [timer, setTimer] = React.useState<number>(5);
-  const [isTransitionComplete, setIsTransitionComplete] =
-    React.useState<boolean>(false);
-  const [isIntroPageComplete, setisIntroPageComplete] =
-    React.useState<boolean>(false);
-  //Countdown
+  //Countdown (stops at 0 so the page doesn't keep re-rendering every second)
   React.useEffect(() => {
     const timerInterval = setInterval(() => {
-      setTimer((prevTimer) => prevTimer - 1);
+      setTimer((prevTimer) => Math.max(prevTimer - 1, 0));
     }, 1000);
     return () => {
       clearInterval(timerInterval);
     };
   }, []);
-  //Trigger Transition
-  React.useEffect(() => {
-    if (timer === 5) {
-      setisIntroPageComplete(true);
-    }
-    if (timer === 0) {
-      setIsTransitionComplete(true);
-    }
-  }, [timer]);
+  // Both transitions fade in when they mount (`appear`), so no extra
+  // state/effect is needed to flip `show` after the first render.
   return (
     <>
       {timer > 0 ? (
         <Transition
           as="div"
-          show={isIntroPageComplete}
+          appear
+          show
           enter="transition-opacity duration-500"
           enterFrom="opacity-0"
           enterTo="opacity-100"
@@ -58,7 +48,8 @@ export default function HomeClient() {
           <Header />
           <Transition
             as="div"
-            show={isTransitionComplete}
+            appear
+            show
             enter="transition-opacity duration-500"
             enterFrom="opacity-0"
             enterTo="opacity-100"

@@ -7,25 +7,26 @@ import { Button } from "../../ui/Button";
 const MobileHeader: React.FC = () => {
   const [open, setOpen] = React.useState<boolean>(false);
   const [showText, setShowText] = React.useState<boolean>(false);
+  const closeSidebar = () => {
+    setOpen(false);
+    setShowText(false);
+  };
   const handleSidebarButton = () => {
-    setOpen((open) => !open);
+    if (open) {
+      closeSidebar();
+    } else {
+      setOpen(true);
+    }
   };
   const menuRef = React.useRef<HTMLDivElement>(null);
-  useOutsideClick(menuRef, () => {
-    setOpen(false);
-  });
+  useOutsideClick(menuRef, closeSidebar);
 
+  // Reveal the labels shortly after the sidebar starts opening.
   React.useEffect(() => {
-    let timeoutId: NodeJS.Timeout;
-
-    if (open) {
-      timeoutId = setTimeout(() => {
-        setShowText(true);
-      }, 50);
-    } else {
-      setShowText(false);
-    }
-
+    if (!open) return;
+    const timeoutId = setTimeout(() => {
+      setShowText(true);
+    }, 50);
     return () => {
       clearTimeout(timeoutId);
     };

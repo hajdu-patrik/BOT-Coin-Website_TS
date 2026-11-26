@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { MemeDisplay } from "./MemeDisplay";
 import { MemeTemplate } from "@/app/(data)/types";
 import html2canvas from "html2canvas-pro";
@@ -18,7 +18,7 @@ const textValues = (template: MemeTemplate) =>
   );
 
 export const MemeEditor = ({ templates }: { templates: MemeTemplate[] }) => {
-  const { register, handleSubmit, watch, setValue } = useForm<{
+  const { register, handleSubmit, control, setValue } = useForm<{
     template: string;
     values: Record<string, string>;
   }>({
@@ -30,10 +30,10 @@ export const MemeEditor = ({ templates }: { templates: MemeTemplate[] }) => {
 
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  const templateId = watch("template");
+  const templateId = useWatch({ control, name: "template" });
   const template = templates.find((template) => template.id === templateId)!;
 
-  const values = watch("values");
+  const values = useWatch({ control, name: "values" });
 
   const handleExportImage = () => {
     const memeDisplayElement = document.getElementById(
