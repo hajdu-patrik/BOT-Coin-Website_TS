@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useResizeObserver } from "usehooks-ts";
 import Draggable, { DraggableEvent } from "react-draggable";
-import React, { useMemo, useRef, useState } from "react";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import { MemeTemplate } from "@/app/(data)/types";
 
 // Thin outline around the caption so it stays readable on any background
@@ -29,9 +29,18 @@ export const MemeDisplay = ({
   // RefObject even though useRef(<T>(null)) now returns RefObject<T | null>
   // in React 19 - the hook itself null-checks ref.current internally before
   // observing, so this narrows only the type at the call boundary.
-  const { width } = useResizeObserver({
+  const { width: observedWidth } = useResizeObserver({
     ref: memeRef as React.RefObject<HTMLDivElement>,
   });
+  // Measured synchronously when the node mounts, so captions are placed on
+  // the first paint instead of waiting for the first ResizeObserver callback
+  // (which only arrives with the next rendering frame).
+  const [mountWidth, setMountWidth] = useState<number>();
+  const attachMemeRef = useCallback((node: HTMLDivElement | null) => {
+    memeRef.current = node;
+    if (node) setMountWidth(node.offsetWidth);
+  }, []);
+  const width = observedWidth ?? mountWidth;
   // Template coordinates are authored for an image `background.width` pixels
   // wide; scale them to the rendered size. `width` is undefined until the
   // first measurement, so captions are only rendered once it is known
@@ -70,7 +79,7 @@ export const MemeDisplay = ({
   };
 
   return (
-    <div ref={memeRef} id="meme-display" className="relative">
+    <div ref={attachMemeRef} id="meme-display" className="relative">
       <Image
         src={template.background.src}
         width={template.background.width}
