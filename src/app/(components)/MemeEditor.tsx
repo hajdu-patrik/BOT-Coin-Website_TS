@@ -40,7 +40,7 @@ export const MemeEditor = ({ templates }: { templates: MemeTemplate[] }) => {
       "meme-display"
     ) as HTMLElement;
 
-    html2canvas(memeDisplayElement).then(function (canvas) {
+    html2canvas(memeDisplayElement, { logging: false }).then(function (canvas) {
       canvas.toBlob(function (blob) {
         blob && saveAs(blob, "meme.png");
       });

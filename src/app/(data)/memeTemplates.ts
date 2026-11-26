@@ -6,7 +6,7 @@ const templates: MemeTemplate[] = [
     background: {
       src: "/memes/Gotcha.jpg",
       width: 528,
-      height: 500,
+      height: 714,
       alt: "Gotcha",
     },
     textareas: [
@@ -46,7 +46,7 @@ const templates: MemeTemplate[] = [
       {
         id: "The same goal:",
         top: 380,
-        left: 410,
+        left: 408,
         width: 120,
         height: 200,
         text: "Buy $BOT",
@@ -72,7 +72,7 @@ const templates: MemeTemplate[] = [
     background: {
       src: "/memes/ThePlan.jpg",
       width: 528,
-      height: 500,
+      height: 682,
       alt: "Gru",
     },
     textareas: [
@@ -284,7 +284,7 @@ const templates: MemeTemplate[] = [
     background: {
       src: "/memes/TomJerry.jpg",
       width: 528,
-      height: 500,
+      height: 388,
       alt: "Tom And Jerry",
     },
     textareas: [
@@ -306,7 +306,7 @@ const templates: MemeTemplate[] = [
     background: {
       src: "/memes/SpiderMan.jpg",
       width: 528,
-      height: 500,
+      height: 485,
       alt: "Spider Man",
     },
     textareas: [
@@ -344,7 +344,7 @@ const templates: MemeTemplate[] = [
     background: {
       src: "/memes/TradeOffer.jpg",
       width: 528,
-      height: 500,
+      height: 691,
       alt: "Trade Offer",
     },
     textareas: [
@@ -373,7 +373,7 @@ const templates: MemeTemplate[] = [
     background: {
       src: "/memes/WowHell.jpg",
       width: 528,
-      height: 500,
+      height: 414,
       alt: "Stick Man",
     },
     textareas: [
@@ -406,7 +406,7 @@ const templates: MemeTemplate[] = [
     background: {
       src: "/memes/WinnieThePooh.jpg",
       width: 528,
-      height: 500,
+      height: 384,
       alt: "Winnie The Pooh",
     },
     textareas: [
@@ -439,7 +439,7 @@ const templates: MemeTemplate[] = [
     background: {
       src: "/memes/SchoolBus.jpg",
       width: 528,
-      height: 500,
+      height: 623,
       alt: "School Bus",
     },
     textareas: [
@@ -468,7 +468,7 @@ const templates: MemeTemplate[] = [
     background: {
       src: "/memes/KidInPool.jpg",
       width: 528,
-      height: 500,
+      height: 698,
       alt: "Kid In Pool",
     },
     textareas: [
@@ -512,7 +512,7 @@ const templates: MemeTemplate[] = [
     background: {
       src: "/memes/Men.jpg",
       width: 528,
-      height: 500,
+      height: 516,
       alt: "Women VS Man",
     },
     textareas: [
@@ -534,7 +534,7 @@ const templates: MemeTemplate[] = [
     background: {
       src: "/memes/WalletReady.jpg",
       width: 528,
-      height: 500,
+      height: 440,
       alt: "Wallet Ready",
     },
     textareas: [
@@ -567,7 +567,7 @@ const templates: MemeTemplate[] = [
     background: {
       src: "/memes/PepeLife.jpg",
       width: 528,
-      height: 500,
+      height: 1190,
       alt: "Pepe Life Style",
     },
     textareas: [
@@ -589,7 +589,7 @@ const templates: MemeTemplate[] = [
     background: {
       src: "/memes/HardDecision.jpg",
       width: 528,
-      height: 500,
+      height: 800,
       alt: "Decision",
     },
     textareas: [
@@ -606,7 +606,7 @@ const templates: MemeTemplate[] = [
       },
       {
         id: "Option 2:",
-        top: -10,
+        top: 0,
         left: 240,
         width: 140,
         height: 200,
@@ -633,7 +633,7 @@ const templates: MemeTemplate[] = [
     background: {
       src: "/memes/FlexTape.jpg",
       width: 528,
-      height: 500,
+      height: 528,
       alt: "Flex Tape",
     },
     textareas: [
@@ -649,7 +649,7 @@ const templates: MemeTemplate[] = [
       {
         id: "Problem:",
         top: 0,
-        left: 250,
+        left: 248,
         width: 280,
         height: 150,
         text: "MemeCoin Season",
@@ -671,7 +671,7 @@ const templates: MemeTemplate[] = [
     background: {
       src: "/memes/NoWay.jpg",
       width: 528,
-      height: 500,
+      height: 401,
       alt: "No Way",
     },
     textareas: [
